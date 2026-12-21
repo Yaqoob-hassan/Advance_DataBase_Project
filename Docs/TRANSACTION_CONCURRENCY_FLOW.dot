@@ -1,0 +1,23 @@
+digraph Part8 {
+  rankdir=TB;
+  node [shape=box, style="rounded"];
+  start [label="Application requests award update"];
+  begin [label="BEGIN transaction"];
+  lock [label="Lock target award row FOR UPDATE"];
+  validate [label="Validate amount and reason"];
+  setting [label="Set transaction-local change reason"];
+  update [label="UPDATE proc.award"];
+  trigger [label="BEFORE UPDATE audit trigger"];
+  audit [label="Insert OLD amount into proc.award_version"];
+  decision [shape=diamond, label="Transaction successful?"];
+  commit [label="COMMIT: new value and audit row persist"];
+  rollback [label="ROLLBACK: both changes undone"];
+  start -> begin -> lock -> validate -> setting -> update -> trigger -> audit -> decision;
+  decision -> commit [label="Yes"];
+  decision -> rollback [label="No"];
+  worker [label="Review worker"];
+  queue [label="Select open case\nFOR UPDATE SKIP LOCKED"];
+  claim [label="Set in_progress, reviewer, taken_at"];
+  done [label="Return claimed case; COMMIT"];
+  worker -> queue -> claim -> done;
+}

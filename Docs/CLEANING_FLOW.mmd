@@ -1,0 +1,13 @@
+flowchart TD
+    A[Immutable landing.award_line] --> B[Stage 4 normalized tables]
+    B --> C[Apply documented cleaning rules]
+    C --> D[Canonical labels and text normalization]
+    C --> E[Flag suspicious contracts]
+    C --> F[Record ctl.rule_log]
+    D --> G[Preserve all source rows and amounts]
+    E --> G
+    F --> H[Post-cleaning reconciliation]
+    G --> H
+    H --> I{All checks pass?}
+    I -->|Yes| J[Ready for advanced SQL]
+    I -->|No| K[Stop and investigate ctl.reconcile]

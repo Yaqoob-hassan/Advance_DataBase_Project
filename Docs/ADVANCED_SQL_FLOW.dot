@@ -1,0 +1,14 @@
+digraph AdvancedSQL {
+  rankdir=TB; graph [fontname="Arial", bgcolor="white", nodesep="0.35", ranksep="0.5"];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F1EA", color="#52616B", fontname="Arial", fontsize=10];
+  edge [color="#52616B", arrowsize=0.7];
+  A [label="Parts 1–5\nNormalized + cleaned PostgreSQL data"];
+  B [label="Trusted-data filter\nExclude only flags marked excluded"];
+  C [label="Q01–Q03\nTime + fiscal-year analysis"];
+  D [label="Q04–Q05\nProcurement methods + competition"];
+  E [label="Q06–Q09\nSupplier economies + JV network"];
+  F [label="Q10–Q14\nConcentration + Pakistan + audit patterns"];
+  G [label="14 analytical result sets"];
+  H [label="Viva explanations + evidence"];
+  A -> B; B -> C; B -> D; B -> E; B -> F; C -> G; D -> G; E -> G; F -> G; G -> H;
+}

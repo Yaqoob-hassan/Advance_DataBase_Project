@@ -1,0 +1,120 @@
+erDiagram
+    REGION ||--o{ ECONOMY : contains
+    ECONOMY ||--o{ CONTRACT : borrower_of
+    ECONOMY ||--o{ AWARD : supplier_registration
+    PROJECT ||--o{ CONTRACT : contains
+    CATEGORY ||--o{ CONTRACT : classifies
+    METHOD ||--o{ CONTRACT : selected_by
+    METHOD o|--o{ METHOD : parent_of
+    PROJECT ||--o{ PROJECT_PRACTICE : has
+    PRACTICE ||--o{ PROJECT_PRACTICE : assigned_to
+    PRACTICE ||--o{ PRACTICE_LABEL : aliases
+    CONTRACT ||--|{ AWARD : has_supplier
+    SUPPLIER ||--o{ AWARD : participates
+    SUPPLIER ||--o{ SUPPLIER_SPELLING : spelling_history
+    CONTRACT ||--o{ REVIEW_CASE : reviewed_in
+    CONTRACT ||--o{ CONTRACT_FLAG : flagged
+    FLAG_TYPE ||--o{ CONTRACT_FLAG : defines
+    PROJECT ||--o| PROJECT_LIMIT : has_limit
+    AWARD ||--o{ AWARD_VERSION : versioned_as
+
+    REGION {
+        smallint region_id PK
+        text name UK
+    }
+    ECONOMY {
+        smallint economy_id PK
+        varchar source_code
+        text name
+        text kind
+        smallint region_id FK
+        boolean credible
+    }
+    CATEGORY {
+        smallint category_id PK
+        text name UK
+    }
+    METHOD {
+        smallint method_id PK
+        smallint parent_id FK
+        text name UK
+        boolean is_leaf
+    }
+    PRACTICE {
+        smallint practice_id PK
+        text name UK
+    }
+    PRACTICE_LABEL {
+        text label PK
+        smallint practice_id FK
+    }
+    PROJECT {
+        char project_id PK
+        text name
+    }
+    PROJECT_PRACTICE {
+        char project_id PK,FK
+        smallint practice_id PK,FK
+        smallint position
+    }
+    CONTRACT {
+        integer contract_no PK
+        char project_id FK
+        smallint borrower_id FK
+        smallint category_id FK
+        smallint method_id FK
+        text review_type
+        date signed_on
+        smallint fiscal_year GENERATED
+        text borrower_reference
+        text description
+        tsvector words GENERATED
+    }
+    SUPPLIER {
+        text supplier_id PK
+        text name
+        text kind
+    }
+    SUPPLIER_SPELLING {
+        text supplier_id PK,FK
+        text spelling PK
+        integer lines
+    }
+    AWARD {
+        integer contract_no PK,FK
+        text supplier_id PK,FK
+        smallint economy_id FK
+        numeric share_usd
+        bigint source_line UK
+    }
+    REVIEW_CASE {
+        integer case_id PK
+        integer contract_no FK
+        numeric priority
+        text status
+        text reviewer
+        timestamptz taken_at
+    }
+    FLAG_TYPE {
+        text flag PK
+        text meaning
+        boolean excluded
+    }
+    CONTRACT_FLAG {
+        integer contract_no PK,FK
+        text flag PK,FK
+        text note
+    }
+    PROJECT_LIMIT {
+        char project_id PK,FK
+        numeric limit_usd
+        text source
+    }
+    AWARD_VERSION {
+        integer contract_no PK,FK
+        text supplier_id PK,FK
+        timestamptz changed_at PK
+        numeric share_usd
+        text changed_by
+        text reason
+    }

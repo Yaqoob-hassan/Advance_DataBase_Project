@@ -1,0 +1,13 @@
+digraph PerformanceFlow {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526579", fontname="Arial"];
+  A [label="Normalized proc schema"];
+  B [label="Create contract and award views"];
+  C [label="Build fiscal-year partitioned award_fact"];
+  D [label="Create targeted indexes"];
+  E [label="ANALYZE planner statistics"];
+  F [label="Refresh monthly materialized view"];
+  G [label="Run EXPLAIN ANALYZE benchmarks"];
+  H [label="Compare plans, rows, buffers and time"];
+  I [label="Retain useful indexes; refresh after ETL"];
+  A -> B -> C -> D -> E -> F -> G -> H -> I;
+}

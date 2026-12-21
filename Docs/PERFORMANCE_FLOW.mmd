@@ -1,0 +1,9 @@
+flowchart TD
+    A[Normalized proc schema] --> B[Create contract and award views]
+    B --> C[Build fiscal-year partitioned award_fact]
+    C --> D[Create targeted indexes]
+    D --> E[ANALYZE planner statistics]
+    E --> F[Refresh monthly materialized view]
+    F --> G[Run EXPLAIN ANALYZE benchmarks]
+    G --> H[Compare plans, rows, buffers and time]
+    H --> I[Keep only useful indexes and refresh after new ETL]

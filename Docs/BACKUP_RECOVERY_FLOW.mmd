@@ -1,0 +1,13 @@
+flowchart TD
+    A[Operational PostgreSQL database] --> B[pg_dump custom-format backup]
+    A --> C[pg_dumpall globals and roles]
+    B --> D[SHA-256 checksum]
+    C --> E[Protected globals SQL]
+    D --> F[Off-machine protected storage]
+    E --> F
+    F --> G[Verify checksum and archive listing]
+    G --> H[Restore into a NEW isolated database]
+    H --> I[Run recovery validation SQL]
+    I --> J{Counts and reconciliation acceptable?}
+    J -->|Yes| K[Record RPO and RTO evidence]
+    J -->|No| L[Investigate backup, versions, roles and restore errors]

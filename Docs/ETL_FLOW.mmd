@@ -1,0 +1,12 @@
+flowchart TD
+    A[Original World Bank CSV] --> B[Stage 1: landing.award_line\n21 source fields stored as text]
+    B --> C[Stage 4 preflight checks\nkeys, dates, amounts, contract consistency]
+    C --> D[Reference tables\nregion, economy, category, method, practice]
+    C --> E[Core entities\nproject, supplier, contract]
+    D --> F[Relationship tables\nproject_practice, award]
+    E --> F
+    F --> G[ETL audit\nctl.etl_run]
+    G --> H[Stage 4 reconciliation\ncounts, amount total, source-line trace, orphans]
+    H --> I{All checks pass?}
+    I -->|Yes| J[Normalized database ready for Stage 5]
+    I -->|No| K[Transaction fails / inspect ctl.reconcile]

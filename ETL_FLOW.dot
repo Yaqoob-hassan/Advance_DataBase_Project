@@ -1,0 +1,17 @@
+digraph ETL {
+  rankdir=TB; graph [fontname="Arial", bgcolor="white", nodesep=0.35, ranksep=0.45];
+  node [shape=box, style="rounded,filled", fillcolor="#F4F6F8", color="#52606D", fontname="Arial", fontsize=10];
+  edge [color="#52606D", arrowsize=0.7];
+  csv [label="Original World Bank CSV"];
+  landing [label="Stage 1: landing.award_line\n21 source fields stored as text", fillcolor="#E8F1FB"];
+  preflight [label="Stage 4 preflight\nkeys, dates, amounts, contract consistency"];
+  refs [label="Reference tables\nregion, economy, category, method, practice"];
+  core [label="Core entities\nproject, supplier, contract"];
+  links [label="Relationship tables\nproject_practice, award", fillcolor="#E8F1FB"];
+  audit [label="ETL audit\nctl.etl_run"];
+  reconcile [label="Reconciliation\ncounts, amount total, source-line trace, orphans", fillcolor="#E8F1FB"];
+  ready [label="Normalized database ready for Stage 5", fillcolor="#E8F5E9"];
+  csv -> landing -> preflight;
+  preflight -> refs; preflight -> core; refs -> links; core -> links;
+  links -> audit -> reconcile -> ready;
+}

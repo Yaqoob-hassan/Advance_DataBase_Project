@@ -1,0 +1,17 @@
+flowchart TD
+    A[Application requests award update] --> B[BEGIN transaction]
+    B --> C[Lock target award row FOR UPDATE]
+    C --> D[Validate amount and reason]
+    D --> E[Set transaction-local change reason]
+    E --> F[UPDATE proc.award]
+    F --> G[BEFORE UPDATE audit trigger]
+    G --> H[Insert OLD amount into proc.award_version]
+    H --> I{Transaction successful?}
+    I -->|Yes| J[COMMIT: new value and audit row persist]
+    I -->|No| K[ROLLBACK: both changes undone]
+
+    L[Review worker] --> M[Find highest-priority open case]
+    M --> N[FOR UPDATE SKIP LOCKED]
+    N --> O[Set in_progress, reviewer, taken_at]
+    O --> P[Return claimed case]
+    P --> Q[COMMIT]

@@ -1,0 +1,11 @@
+flowchart TD
+    A[Parts 1–5: normalized and cleaned PostgreSQL data] --> B[Trusted-data filter: excluded flags only]
+    B --> C[Q01–Q03: time and fiscal-year analysis]
+    B --> D[Q04–Q05: procurement methods and competition]
+    B --> E[Q06–Q09: supplier economies and JV network]
+    B --> F[Q10–Q14: concentration, Pakistan, audit patterns]
+    C --> G[14 analytical result sets]
+    D --> G
+    E --> G
+    F --> G
+    G --> H[Viva explanations and evidence]

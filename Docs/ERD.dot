@@ -1,0 +1,29 @@
+digraph ERD {
+  graph [rankdir=LR, splines=ortho, nodesep=0.35, ranksep=0.75, bgcolor="white", pad=0.25, label="World Bank Contract Awards — normalized operational model", labelloc=t, fontsize=20, fontname="Arial"];
+  node [shape=plain, fontname="Arial"];
+  edge [color="#526579", arrowsize=0.65, penwidth=1.1, fontname="Arial", fontsize=8];
+  region [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>region</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK region_id</TD></TR><TR><TD ALIGN="LEFT">UQ name</TD></TR></TABLE> >];
+  economy [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>economy</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK economy_id</TD></TR><TR><TD ALIGN="LEFT">source_code, name, kind</TD></TR><TR><TD ALIGN="LEFT">FK region_id, credible</TD></TR></TABLE> >];
+  category [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>category</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK category_id</TD></TR><TR><TD ALIGN="LEFT">UQ name</TD></TR></TABLE> >];
+  method [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>method</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK method_id</TD></TR><TR><TD ALIGN="LEFT">FK parent_id</TD></TR><TR><TD ALIGN="LEFT">name, is_leaf</TD></TR></TABLE> >];
+  practice [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>practice</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK practice_id</TD></TR><TR><TD ALIGN="LEFT">UQ name</TD></TR></TABLE> >];
+  practice_label [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#526579"><FONT COLOR="white"><B>practice_label</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK label</TD></TR><TR><TD ALIGN="LEFT">FK practice_id</TD></TR></TABLE> >];
+  project [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>project</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK project_id</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR></TABLE> >];
+  project_practice [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#526579"><FONT COLOR="white"><B>project_practice</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK project_id</TD></TR><TR><TD ALIGN="LEFT">PK/FK practice_id</TD></TR><TR><TD ALIGN="LEFT">position</TD></TR></TABLE> >];
+  contract [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#167A73"><FONT COLOR="white"><B>contract</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK contract_no</TD></TR><TR><TD ALIGN="LEFT">FK project_id, borrower_id</TD></TR><TR><TD ALIGN="LEFT">FK category_id, method_id</TD></TR><TR><TD ALIGN="LEFT">review_type, signed_on</TD></TR><TR><TD ALIGN="LEFT">generated fiscal_year</TD></TR><TR><TD ALIGN="LEFT">reference, description, words</TD></TR></TABLE> >];
+  supplier [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#24476B"><FONT COLOR="white"><B>supplier</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK supplier_id (text)</TD></TR><TR><TD ALIGN="LEFT">name, kind</TD></TR></TABLE> >];
+  supplier_spelling [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#526579"><FONT COLOR="white"><B>supplier_spelling</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK supplier_id (text)</TD></TR><TR><TD ALIGN="LEFT">PK spelling, lines</TD></TR></TABLE> >];
+  award [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#167A73"><FONT COLOR="white"><B>award</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK contract_no</TD></TR><TR><TD ALIGN="LEFT">PK/FK supplier_id (text)</TD></TR><TR><TD ALIGN="LEFT">FK economy_id</TD></TR><TR><TD ALIGN="LEFT">share_usd, UQ source_line</TD></TR></TABLE> >];
+  review_case [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#B36B22"><FONT COLOR="white"><B>review_case</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK case_id</TD></TR><TR><TD ALIGN="LEFT">FK contract_no</TD></TR><TR><TD ALIGN="LEFT">priority, status, reviewer</TD></TR><TR><TD ALIGN="LEFT">taken_at</TD></TR></TABLE> >];
+  flag_type [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#B36B22"><FONT COLOR="white"><B>flag_type</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK flag</TD></TR><TR><TD ALIGN="LEFT">meaning, excluded</TD></TR></TABLE> >];
+  contract_flag [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#B36B22"><FONT COLOR="white"><B>contract_flag</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK contract_no</TD></TR><TR><TD ALIGN="LEFT">PK/FK flag, note</TD></TR></TABLE> >];
+  project_limit [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#B36B22"><FONT COLOR="white"><B>project_limit</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK project_id</TD></TR><TR><TD ALIGN="LEFT">limit_usd, source</TD></TR></TABLE> >];
+  award_version [label=< <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0"><TR><TD BGCOLOR="#B36B22"><FONT COLOR="white"><B>award_version</B></FONT></TD></TR><TR><TD ALIGN="LEFT">PK/FK contract_no, supplier_id</TD></TR><TR><TD ALIGN="LEFT">PK changed_at</TD></TR><TR><TD ALIGN="LEFT">share_usd, changed_by, reason</TD></TR></TABLE> >];
+
+  region -> economy; economy -> contract [label="borrower"]; economy -> award [label="supplier economy"];
+  category -> contract; method -> contract; method -> method [label="parent"];
+  project -> contract; project -> project_practice; practice -> project_practice; practice -> practice_label;
+  contract -> award; supplier -> award; supplier -> supplier_spelling;
+  contract -> review_case; contract -> contract_flag; flag_type -> contract_flag;
+  project -> project_limit; award -> award_version;
+}

@@ -1,0 +1,15 @@
+digraph CleaningFlow {
+  rankdir=TB; node [shape=box, style="rounded,filled", fillcolor="#eef3f8", color="#526579", fontname="Arial"];
+  A [label="Immutable landing.award_line"];
+  B [label="Stage 4 normalized tables"];
+  C [label="Apply documented cleaning rules"];
+  D [label="Canonical labels and text normalization"];
+  E [label="Flag suspicious contracts"];
+  F [label="Record ctl.rule_log"];
+  G [label="Preserve source rows and published amounts"];
+  H [label="Post-cleaning reconciliation"];
+  I [label="All checks pass?", shape=diamond, fillcolor="#fff3cd"];
+  J [label="Ready for advanced SQL", fillcolor="#e2f0d9"];
+  K [label="Stop and investigate ctl.reconcile", fillcolor="#f8d7da"];
+  A -> B -> C; C -> D; C -> E; C -> F; D -> G; E -> G; F -> H; G -> H; H -> I; I -> J [label="Yes"]; I -> K [label="No"];
+}

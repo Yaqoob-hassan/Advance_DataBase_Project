@@ -1,0 +1,19 @@
+digraph BackupRecovery {
+  rankdir=TB;
+  node [shape=box, style="rounded"];
+  db [label="Operational PostgreSQL database"];
+  dump [label="pg_dump custom-format backup"];
+  globals [label="pg_dumpall globals and roles"];
+  checksum [label="SHA-256 checksum"];
+  protect [label="Protected off-machine storage"];
+  verify [label="Verify checksum and archive listing"];
+  restore [label="Restore into NEW isolated database"];
+  validate [label="Run recovery validation SQL"];
+  decision [shape=diamond, label="Counts and reconciliation acceptable?"];
+  evidence [label="Record RPO and RTO evidence"];
+  investigate [label="Investigate backup, versions, roles and restore errors"];
+  db -> dump; db -> globals; dump -> checksum; checksum -> protect; globals -> protect;
+  protect -> verify -> restore -> validate -> decision;
+  decision -> evidence [label="Yes"];
+  decision -> investigate [label="No"];
+}

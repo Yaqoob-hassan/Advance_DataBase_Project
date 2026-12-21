@@ -1,0 +1,14 @@
+digraph SecurityRBAC {
+  rankdir=TB; node [shape=box, style="rounded"];
+  dba [label="Database owner / DBA"];
+  roles [label="NOLOGIN group roles"];
+  ro [label="wb_readonly\nSELECT insight"];
+  an [label="wb_analyst\nSELECT proc + insight"];
+  rv [label="wb_reviewer\nReview columns + routines"];
+  ed [label="wb_award_editor\nUPDATE share_usd + routine"];
+  dm [label="wb_data_manager\nDML proc + insight"];
+  data [shape=cylinder, label="World Bank Awards DB"];
+  dba -> roles;
+  roles -> {ro an rv ed dm};
+  {ro an rv ed dm} -> data;
+}

@@ -1,0 +1,17 @@
+flowchart TD
+    DBA[Database owner / DBA] --> ROLES[Create NOLOGIN group roles]
+    ROLES --> R[wb_readonly]
+    ROLES --> A[wb_analyst]
+    ROLES --> V[wb_reviewer]
+    ROLES --> E[wb_award_editor]
+    ROLES --> M[wb_data_manager]
+    R --> I[SELECT insight schema]
+    A --> P[SELECT proc + insight]
+    V --> Q[Review queue columns + Part 8 routines]
+    E --> U[UPDATE award.share_usd + audited procedure]
+    M --> D[DML proc + insight]
+    I --> DATA[(Project data)]
+    P --> DATA
+    Q --> DATA
+    U --> DATA
+    D --> DATA
